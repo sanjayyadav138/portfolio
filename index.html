@@ -90,12 +90,77 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
   .project{grid-template-columns:1fr}
   section{padding:4rem 1.25rem}
 }
+
+/* Scroll Animations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* Hero Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(108,99,255,.4)}50%{box-shadow:0 0 20px 4px rgba(108,99,255,.15)}}
+
+.hero .section-label{animation:fadeInUp .8s ease both}
+.hero h1{animation:fadeInUp .8s ease .15s both}
+.hero .subtitle{animation:fadeInUp .8s ease .3s both}
+.hero .tags{animation:fadeInUp .8s ease .45s both}
+.hero .cta-row{animation:fadeInUp .8s ease .6s both}
+.hero h1 span{background-size:200% 200%;animation:gradientShift 4s ease infinite}
+
+/* Glowing border on project hover */
+.project:hover{border-color:var(--accent);box-shadow:0 0 30px rgba(108,99,255,.1)}
+.solve-card:hover{box-shadow:0 8px 30px rgba(108,99,255,.1)}
+.why-card:hover{box-shadow:0 8px 30px rgba(0,212,170,.1)}
+
+/* Animated gradient line under section titles */
+.section-title{position:relative;display:inline-block}
+.section-title::after{content:'';position:absolute;bottom:-8px;left:0;width:60px;height:3px;background:var(--gradient);border-radius:3px;transition:width .4s ease}
+section:hover .section-title::after{width:100px}
+
+/* Nav link underline animation */
+nav a{position:relative}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gradient);transition:width .3s ease}
+nav a:hover::after{width:100%}
+
+/* Btn pulse */
+.btn-primary{animation:pulse 3s ease infinite}
+.btn-primary:hover{animation:none}
+
+/* Smooth card stagger */
+.solve-grid .solve-card:nth-child(1){transition-delay:0s}
+.solve-grid .solve-card:nth-child(2){transition-delay:.05s}
+.solve-grid .solve-card:nth-child(3){transition-delay:.1s}
+.solve-grid .solve-card:nth-child(4){transition-delay:.15s}
+.solve-grid .solve-card:nth-child(5){transition-delay:.2s}
+
+/* Skill tag hover glow */
+.skill:hover{box-shadow:0 4px 15px rgba(108,99,255,.2)}
+
+/* Contact box glow */
+.contact-box{transition:border-color .4s,box-shadow .4s}
+.contact-box:hover{border-color:var(--accent);box-shadow:0 0 40px rgba(108,99,255,.08)}
+
+/* Floating background orbs */
+.bg-orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.08;pointer-events:none;z-index:-1}
+.bg-orb-1{width:400px;height:400px;background:var(--accent);top:10%;left:-100px;animation:float 8s ease-in-out infinite}
+.bg-orb-2{width:300px;height:300px;background:var(--accent2);bottom:20%;right:-80px;animation:float 10s ease-in-out infinite 2s}
+.bg-orb-3{width:250px;height:250px;background:#ff6b9d;top:50%;left:50%;animation:float 12s ease-in-out infinite 4s}
 </style>
 </head>
 <body>
 
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
 <nav>
-  <div class="logo">Portfolio</div>
+  <div class="logo">SY</div>
   <ul>
     <li><a href="#solve">What I Solve</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -108,7 +173,7 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
 <!-- Hero -->
 <section class="hero">
   <p class="section-label">Hello, I'm</p>
-  <h1><span>Your Name</span></h1>
+  <h1><span>Sanjay Yadav</span></h1>
   <p class="subtitle">Senior Full Stack Developer &amp; UI Architect building fast, scalable, and beautiful web applications.</p>
   <div class="tags">
     <span class="tag accent">React</span>
@@ -125,20 +190,20 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
 </section>
 
 <!-- What You Solve -->
-<section id="solve">
+<section id="solve" class="reveal">
   <p class="section-label">Expertise</p>
   <h2 class="section-title">What I Solve</h2>
   <div class="solve-grid">
-    <div class="solve-card"><div class="icon">📊</div><h3>SaaS Dashboards</h3><p>Data-rich, real-time dashboards that are fast and intuitive.</p></div>
-    <div class="solve-card"><div class="icon">🏢</div><h3>Enterprise UI Modernization</h3><p>Migrating legacy UIs to modern component-driven architectures.</p></div>
-    <div class="solve-card"><div class="icon">🧹</div><h3>Legacy Code Cleanup</h3><p>Refactoring tangled codebases into maintainable, testable modules.</p></div>
-    <div class="solve-card"><div class="icon">⚡</div><h3>Performance Optimization</h3><p>Cutting load times, reducing bundle sizes, and eliminating bottlenecks.</p></div>
-    <div class="solve-card"><div class="icon">🏗️</div><h3>Architecture Consulting</h3><p>Designing scalable frontend and backend systems from the ground up.</p></div>
+    <div class="solve-card"><div class="icon">🤖</div><h3>AI-Powered Web Apps</h3><p>Building intelligent chatbot platforms with real-time data visualization and multi-language support.</p></div>
+    <div class="solve-card"><div class="icon">🏢</div><h3>Enterprise UI Modernization</h3><p>Migrating legacy portals to modular Angular/React architectures with state management and micro-frontends.</p></div>
+    <div class="solve-card"><div class="icon">📦</div><h3>Shared Component Libraries</h3><p>Creating reusable UI libraries and Web Components consumed across multiple enterprise applications.</p></div>
+    <div class="solve-card"><div class="icon">⚡</div><h3>Domain-Driven Applications</h3><p>Building configurable, customizable apps with publishable domain libraries and per-deployment overrides.</p></div>
+    <div class="solve-card"><div class="icon">🏗️</div><h3>SDK &amp; Platform Tooling</h3><p>Designing automated packaging, distribution, and CI/CD pipelines for large-scale UI ecosystems.</p></div>
   </div>
 </section>
 
 <!-- Featured Projects -->
-<section id="projects">
+<section id="projects" class="reveal">
   <p class="section-label">Work</p>
   <h2 class="section-title">Featured Projects</h2>
 
@@ -177,7 +242,7 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
         <dt>Tech Stack</dt>
         <dd><div class="tech-tags"><span class="tech-tag">Angular 12</span><span class="tech-tag">TypeScript</span><span class="tech-tag">NgRx</span><span class="tech-tag">Angular Elements</span><span class="tech-tag">Angular Material</span><span class="tech-tag">D3.js</span><span class="tech-tag">Keycloak</span><span class="tech-tag">OPA (WASM)</span><span class="tech-tag">Docker</span><span class="tech-tag">Kubernetes/Helm</span></div></dd>
         <dt>Result</dt>
-        <dd><span class="result-badge">20+ feature modules</span> <span class="result-badge">↑ Unified CSR experience</span> <span class="result-badge">↑ Policy-driven access control</span></dd>
+        <dd><span class="result-badge">20+ feature modules</span> <span class="result-badge">↑ Unified operations experience</span> <span class="result-badge">↑ Policy-driven access control</span></dd>
       </dl>
     </div>
   </article>
@@ -209,7 +274,7 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
         <dt>Problem</dt>
         <dd>Sales teams needed a configurable quoting tool to manage complex product catalogs, customer domains, and pricing workflows with support for per-customer customization.</dd>
         <dt>Solution</dt>
-        <dd>Developed a domain-driven Angular application with separate publishable libraries for CPQ domain logic and customer domain logic. Implemented a customization framework allowing per-deployment UI overrides, Cypress E2E testing, Docker containerization with dynamic environment configuration, and a mock server for offline development.</dd>
+        <dd>Developed a domain-driven Angular application with separate publishable libraries for product domain logic and customer domain logic. Implemented a customization framework allowing per-deployment UI overrides, Cypress E2E testing, Docker containerization with dynamic environment configuration, and a mock server for offline development.</dd>
       </dl>
     </div>
     <div>
@@ -245,7 +310,7 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
 </section>
 
 <!-- Skills -->
-<section id="skills">
+<section id="skills" class="reveal">
   <p class="section-label">Toolkit</p>
   <h2 class="section-title">Skills &amp; Technologies</h2>
   <div class="skills-grid">
@@ -269,7 +334,7 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
 </section>
 
 <!-- Why Hire Me -->
-<section id="why">
+<section id="why" class="reveal">
   <p class="section-label">Differentiators</p>
   <h2 class="section-title">Why Hire Me</h2>
   <div class="why-grid">
@@ -281,20 +346,47 @@ footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-
 </section>
 
 <!-- Contact -->
-<section id="contact">
+<section id="contact" class="reveal">
   <p class="section-label">Let's Talk</p>
   <h2 class="section-title">Get In Touch</h2>
   <div class="contact-box">
     <p>Have a project in mind? I'm available for freelance, contract, and consulting work. Let's build something great together.</p>
     <div class="contact-links">
-      <a href="mailto:your@email.com" class="contact-link">📧 Email</a>
-      <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank" rel="noopener">💼 LinkedIn</a>
-      <a href="https://github.com/yourprofile" class="contact-link" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a href="mailto:sanjayyadav138@gmail.com" class="contact-link">📧 sanjayyadav138@gmail.com</a>
+      <a href="tel:+919971880670" class="contact-link">📞 +91 9971880670</a>
     </div>
   </div>
 </section>
 
-<footer>&copy; 2026 Your Name. All rights reserved.</footer>
+<footer>&copy; 2026 Sanjay Yadav. All rights reserved.</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 200) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+    a.style.setProperty('--after-width', a.getAttribute('href') === '#' + current ? '100%' : '0');
+  });
+});
+
+// Typed effect for subtitle
+const subtitle = document.querySelector('.hero .subtitle');
+const text = subtitle.textContent;
+subtitle.textContent = '';
+let i = 0;
+function type() { if (i < text.length) { subtitle.textContent += text[i]; i++; setTimeout(type, 20); }}
+setTimeout(type, 800);
+</script>
 
 </body>
 </html>
