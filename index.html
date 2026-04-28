@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Full Stack Developer | UI Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--card:#1a1a26;--border:#2a2a3a;
+  --text:#e4e4ed;--muted:#8888a0;--accent:#6c63ff;--accent2:#00d4aa;
+  --gradient:linear-gradient(135deg,#6c63ff,#00d4aa);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+
+/* Nav */
+nav{position:fixed;top:0;width:100%;background:rgba(10,10,15,.85);backdrop-filter:blur(12px);z-index:100;border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+nav .logo{font-weight:800;font-size:1.2rem;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{color:var(--muted);font-size:.9rem;font-weight:500;transition:color .3s}
+nav a:hover{color:var(--text)}
+
+/* Sections */
+section{padding:6rem 2rem;max-width:1100px;margin:0 auto}
+.section-label{text-transform:uppercase;font-size:.75rem;font-weight:700;letter-spacing:3px;color:var(--accent);margin-bottom:.75rem}
+.section-title{font-size:2rem;font-weight:800;margin-bottom:2.5rem}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:5rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem}
+.hero h1 span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .subtitle{font-size:1.15rem;color:var(--muted);max-width:600px;margin-bottom:2rem}
+.hero .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
+.tag{padding:.4rem 1rem;border-radius:100px;font-size:.8rem;font-weight:600;border:1px solid var(--border);color:var(--muted);background:var(--surface)}
+.tag.accent{border-color:var(--accent);color:var(--accent)}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:.75rem 2rem;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s}
+.btn-primary{background:var(--gradient);color:#fff}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,99,255,.25)}
+
+/* Solve */
+.solve-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
+.solve-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:border-color .3s,transform .3s}
+.solve-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.solve-card .icon{font-size:1.5rem;margin-bottom:.75rem}
+.solve-card h3{font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.solve-card p{font-size:.85rem;color:var(--muted)}
+
+/* Projects */
+.project{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;transition:border-color .3s}
+.project:hover{border-color:var(--accent)}
+.project h3{font-size:1.25rem;font-weight:700;margin-bottom:1rem}
+.project-meta{display:flex;flex-direction:column;gap:.75rem}
+.project-meta dt{font-size:.7rem;text-transform:uppercase;letter-spacing:2px;color:var(--accent);font-weight:700}
+.project-meta dd{font-size:.9rem;color:var(--muted);margin-bottom:.5rem}
+.result-badge{display:inline-block;background:rgba(0,212,170,.12);color:var(--accent2);padding:.3rem .8rem;border-radius:6px;font-size:.8rem;font-weight:700}
+.tech-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.tech-tag{font-size:.75rem;padding:.25rem .6rem;border-radius:4px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+
+/* Skills */
+.skills-grid{display:flex;flex-wrap:wrap;gap:.75rem}
+.skill{padding:.6rem 1.4rem;border-radius:100px;font-size:.9rem;font-weight:600;border:1px solid var(--border);background:var(--surface);transition:all .3s}
+.skill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;text-align:center;transition:border-color .3s,transform .3s}
+.why-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
+.why-card .num{font-size:2rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.why-card h3{font-size:1rem;font-weight:700;margin:.5rem 0 .35rem}
+.why-card p{font-size:.85rem;color:var(--muted)}
+
+/* Contact */
+.contact-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center}
+.contact-box p{color:var(--muted);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{padding:.7rem 1.5rem;border-radius:8px;font-weight:600;font-size:.9rem;border:1px solid var(--border);color:var(--text);transition:all .3s}
+.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border)}
+
+/* Responsive */
+@media(max-width:768px){
+  nav ul{display:none}
+  .project{grid-template-columns:1fr}
+  section{padding:4rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Portfolio</div>
+  <ul>
+    <li><a href="#solve">What I Solve</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <p class="section-label">Hello, I'm</p>
+  <h1><span>Your Name</span></h1>
+  <p class="subtitle">Senior Full Stack Developer &amp; UI Architect building fast, scalable, and beautiful web applications.</p>
+  <div class="tags">
+    <span class="tag accent">React</span>
+    <span class="tag accent">Node.js</span>
+    <span class="tag">Angular</span>
+    <span class="tag">AWS / Cloud</span>
+    <span class="tag">Python</span>
+    <span class="tag">UI Architecture</span>
+  </div>
+  <div class="cta-row">
+    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+    <a href="#projects" class="btn btn-outline">View Projects</a>
+  </div>
+</section>
+
+<!-- What You Solve -->
+<section id="solve">
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title">What I Solve</h2>
+  <div class="solve-grid">
+    <div class="solve-card"><div class="icon">📊</div><h3>SaaS Dashboards</h3><p>Data-rich, real-time dashboards that are fast and intuitive.</p></div>
+    <div class="solve-card"><div class="icon">🏢</div><h3>Enterprise UI Modernization</h3><p>Migrating legacy UIs to modern component-driven architectures.</p></div>
+    <div class="solve-card"><div class="icon">🧹</div><h3>Legacy Code Cleanup</h3><p>Refactoring tangled codebases into maintainable, testable modules.</p></div>
+    <div class="solve-card"><div class="icon">⚡</div><h3>Performance Optimization</h3><p>Cutting load times, reducing bundle sizes, and eliminating bottlenecks.</p></div>
+    <div class="solve-card"><div class="icon">🏗️</div><h3>Architecture Consulting</h3><p>Designing scalable frontend and backend systems from the ground up.</p></div>
+  </div>
+</section>
+
+<!-- Featured Projects -->
+<section id="projects">
+  <p class="section-label">Work</p>
+  <h2 class="section-title">Featured Projects</h2>
+
+  <article class="project">
+    <div>
+      <h3>Project Alpha — AI Chatbot Platform</h3>
+      <dl class="project-meta">
+        <dt>Problem</dt>
+        <dd>Users struggled to find information across scattered documentation and data sources, leading to low productivity and slow issue resolution.</dd>
+        <dt>Solution</dt>
+        <dd>Built a multi-app AI chatbot platform with a launcher app and chatbot module as separate micro-apps. Implemented real-time data visualization with interactive charts, speech recognition, multi-language support, session history, and Keycloak-based SSO authentication. Containerized with Docker and served via Nginx reverse proxy.</dd>
+      </dl>
+    </div>
+    <div>
+      <dl class="project-meta">
+        <dt>Tech Stack</dt>
+        <dd><div class="tech-tags"><span class="tech-tag">React 18</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Vite</span><span class="tech-tag">D3.js</span><span class="tech-tag">Plotly.js</span><span class="tech-tag">Keycloak</span><span class="tech-tag">Nginx</span><span class="tech-tag">Docker</span><span class="tech-tag">SASS</span><span class="tech-tag">Jest</span></div></dd>
+        <dt>Result</dt>
+        <dd><span class="result-badge">↑ Real-time AI assistance</span> <span class="result-badge">↑ Multi-language support</span> <span class="result-badge">↑ Increased productivity</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Project Beta — Enterprise Operations Portal</h3>
+      <dl class="project-meta">
+        <dt>Problem</dt>
+        <dd>Operations teams needed a unified portal to manage enterprise workflows including subscription services, recharges, customer journeys, and quoting — scattered across multiple legacy tools.</dd>
+        <dt>Solution</dt>
+        <dd>Architected a large-scale Angular enterprise portal with modular feature areas (subscriptions, journeys, quoting, recharges), NgRx state management, OPA-based role access policies, Angular Elements for micro-frontend integration, i18n for multi-language support, and a comprehensive mock server for development. Embedded a shared core UI library as a git submodule.</dd>
+      </dl>
+    </div>
+    <div>
+      <dl class="project-meta">
+        <dt>Tech Stack</dt>
+        <dd><div class="tech-tags"><span class="tech-tag">Angular 12</span><span class="tech-tag">TypeScript</span><span class="tech-tag">NgRx</span><span class="tech-tag">Angular Elements</span><span class="tech-tag">Angular Material</span><span class="tech-tag">D3.js</span><span class="tech-tag">Keycloak</span><span class="tech-tag">OPA (WASM)</span><span class="tech-tag">Docker</span><span class="tech-tag">Kubernetes/Helm</span></div></dd>
+        <dt>Result</dt>
+        <dd><span class="result-badge">20+ feature modules</span> <span class="result-badge">↑ Unified CSR experience</span> <span class="result-badge">↑ Policy-driven access control</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Project Gamma — Shared UI Component Library</h3>
+      <dl class="project-meta">
+        <dt>Problem</dt>
+        <dd>Multiple enterprise applications were duplicating UI components, leading to inconsistent UX, duplicated effort, and difficult maintenance across teams.</dd>
+        <dt>Solution</dt>
+        <dd>Built a shared Angular core library with reusable components, services, and Angular Elements for cross-framework consumption. Included sub-projects for party search elements, upfront payment modules, and shared utilities. Published as an npm package with watch mode for live development across consuming apps.</dd>
+      </dl>
+    </div>
+    <div>
+      <dl class="project-meta">
+        <dt>Tech Stack</dt>
+        <dd><div class="tech-tags"><span class="tech-tag">Angular 12</span><span class="tech-tag">ng-packagr</span><span class="tech-tag">Angular Elements</span><span class="tech-tag">Web Components</span><span class="tech-tag">NgRx</span><span class="tech-tag">Karma/Jasmine</span><span class="tech-tag">Compodoc</span></div></dd>
+        <dt>Result</dt>
+        <dd><span class="result-badge">5+ sub-projects</span> <span class="result-badge">↓ Eliminated UI duplication</span> <span class="result-badge">↑ Consistent UX across apps</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Project Delta — Product Configuration &amp; Quoting App</h3>
+      <dl class="project-meta">
+        <dt>Problem</dt>
+        <dd>Sales teams needed a configurable quoting tool to manage complex product catalogs, customer domains, and pricing workflows with support for per-customer customization.</dd>
+        <dt>Solution</dt>
+        <dd>Developed a domain-driven Angular application with separate publishable libraries for CPQ domain logic and customer domain logic. Implemented a customization framework allowing per-deployment UI overrides, Cypress E2E testing, Docker containerization with dynamic environment configuration, and a mock server for offline development.</dd>
+      </dl>
+    </div>
+    <div>
+      <dl class="project-meta">
+        <dt>Tech Stack</dt>
+        <dd><div class="tech-tags"><span class="tech-tag">Angular 12</span><span class="tech-tag">TypeScript</span><span class="tech-tag">NgRx</span><span class="tech-tag">RxJS</span><span class="tech-tag">Cypress</span><span class="tech-tag">Keycloak</span><span class="tech-tag">Docker</span><span class="tech-tag">Domain-Driven Libraries</span></div></dd>
+        <dt>Result</dt>
+        <dd><span class="result-badge">↑ Per-customer customization</span> <span class="result-badge">3 publishable libraries</span> <span class="result-badge">↑ Full E2E coverage</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="project">
+    <div>
+      <h3>Project Epsilon — UI SDK Distribution Tool</h3>
+      <dl class="project-meta">
+        <dt>Problem</dt>
+        <dd>Distributing versioned UI libraries and artifacts across multiple teams and environments was manual, error-prone, and lacked a standardized packaging mechanism.</dd>
+        <dt>Solution</dt>
+        <dd>Created an automated SDK packaging tool that bundles predefined sets of UI libraries into versioned, distributable archives. Handles version upgrades, metadata generation, and publishing to a private npm registry for consistent consumption across teams.</dd>
+      </dl>
+    </div>
+    <div>
+      <dl class="project-meta">
+        <dt>Tech Stack</dt>
+        <dd><div class="tech-tags"><span class="tech-tag">Node.js</span><span class="tech-tag">JavaScript</span><span class="tech-tag">npm Registry</span><span class="tech-tag">Shell Scripts</span></div></dd>
+        <dt>Result</dt>
+        <dd><span class="result-badge">↑ Standardized distribution</span> <span class="result-badge">↓ Manual packaging eliminated</span> <span class="result-badge">↑ Versioned SDK releases</span></dd>
+      </dl>
+    </div>
+  </article>
+
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <p class="section-label">Toolkit</p>
+  <h2 class="section-title">Skills &amp; Technologies</h2>
+  <div class="skills-grid">
+    <span class="skill">React</span>
+    <span class="skill">Angular</span>
+    <span class="skill">Node.js</span>
+    <span class="skill">TypeScript</span>
+    <span class="skill">Python</span>
+    <span class="skill">AWS</span>
+    <span class="skill">Microservices</span>
+    <span class="skill">UI Architecture</span>
+    <span class="skill">Next.js</span>
+    <span class="skill">GraphQL</span>
+    <span class="skill">Docker</span>
+    <span class="skill">CI/CD</span>
+    <span class="skill">PostgreSQL</span>
+    <span class="skill">Micro Frontends</span>
+    <span class="skill">Module Federation</span>
+    <span class="skill">REST APIs</span>
+  </div>
+</section>
+
+<!-- Why Hire Me -->
+<section id="why">
+  <p class="section-label">Differentiators</p>
+  <h2 class="section-title">Why Hire Me</h2>
+  <div class="why-grid">
+    <div class="why-card"><div class="num">13+</div><h3>Years Experience</h3><p>Deep expertise across startups, enterprises, and agencies.</p></div>
+    <div class="why-card"><div class="num">⚡</div><h3>Fast Delivery</h3><p>Ship production-ready features without cutting corners.</p></div>
+    <div class="why-card"><div class="num">📐</div><h3>Scalable Code</h3><p>Architecture that grows with your product and team.</p></div>
+    <div class="why-card"><div class="num">💬</div><h3>Clear Communication</h3><p>Proactive updates, no surprises, async-friendly workflow.</p></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <p class="section-label">Let's Talk</p>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="contact-box">
+    <p>Have a project in mind? I'm available for freelance, contract, and consulting work. Let's build something great together.</p>
+    <div class="contact-links">
+      <a href="mailto:your@email.com" class="contact-link">📧 Email</a>
+      <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+      <a href="https://github.com/yourprofile" class="contact-link" target="_blank" rel="noopener">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Your Name. All rights reserved.</footer>
+
+</body>
+</html>
